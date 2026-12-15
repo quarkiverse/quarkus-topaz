@@ -7,7 +7,7 @@
     <version>999-SNAPSHOT</version>
   </parent>
   <artifactId>quarkus-topaz-zanzibar</artifactId>
-  <name>Topaz Zanzibar - Runtime</name>
+  <name>Quarkus Topaz Zanzibar - Runtime</name>
   <description>Topaz Directory connector for Quarkus Zanzibar's RelationshipManager</description>
 
   <dependencies>

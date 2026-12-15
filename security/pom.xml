@@ -8,7 +8,7 @@
   </parent>
   <artifactId>quarkus-topaz-security-parent</artifactId>
   <packaging>pom</packaging>
-  <name>Topaz Security - Parent</name>
+  <name>Quarkus Topaz Security - Parent</name>
   <description>Parent of the Topaz security extension</description>
 
   <modules>

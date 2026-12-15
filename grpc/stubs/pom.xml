@@ -7,7 +7,7 @@
     <version>999-SNAPSHOT</version>
   </parent>
   <artifactId>quarkus-topaz-grpc</artifactId>
-  <name>Topaz - gRPC - Stubs</name>
+  <name>Quarkus Topaz - gRPC - Stubs</name>
   <description>Generated gRPC stubs for the Topaz authorizer and directory APIs</description>
 
   <properties>

@@ -8,7 +8,7 @@
     <version>999-SNAPSHOT</version>
   </parent>
   <artifactId>quarkus-topaz-grpc-generator</artifactId>
-  <name>Topaz - gRPC - Generator</name>
+  <name>Quarkus Topaz - gRPC - Generator</name>
 
   <properties>
     <!-- generated code: keep it byte-identical to bin/generate.sh output -->
