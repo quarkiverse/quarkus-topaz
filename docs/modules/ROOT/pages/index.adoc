@@ -90,14 +90,16 @@ SecurityIdentity identity;
 
 @GET
 @Path("/todos/{id}/can-delete")
+@Authenticated
 public Uni<Boolean> canDelete(@PathParam("id") String id) {
     return topaz.authorizer().isAllowed(IdentityContexts.subject(identity.getPrincipal().getName()),
             "todoApp.DELETE.todos.__id", "allowed", Map.of("id", id));
 }
 ----
 
-Any Quarkus authentication extension, such as OIDC, supplies the `SecurityIdentity`. Take the subject from the
-authenticated identity, never from the request itself, or any caller could ask as anyone.
+Any Quarkus authentication extension, such as OIDC, supplies the `SecurityIdentity`. `@Authenticated` turns an
+anonymous caller away with 401 before Topaz is asked. Take the subject from the authenticated identity, never from
+the request itself, or any caller could ask as anyone.
 
 `quarkus dev` starts Topaz {topaz-image}, loads the manifest and data, and configures the client. The full
 manifest and data files are in `integration-tests/src/main/resources/topaz/`.

@@ -134,4 +134,10 @@ public class ServiceResource {
     public CompletionStage<String> deleteOwnedError(@PathParam("todo") String todo) {
         return service.deleteOwnedError(todo);
     }
+
+    @DELETE
+    @Path("owned-null/{todo}")
+    public CompletionStage<String> deleteOwnedNull(@PathParam("todo") String todo) {
+        return service.deleteOwnedNull(todo);
+    }
 }

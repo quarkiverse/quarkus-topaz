@@ -7,7 +7,7 @@
     <version>999-SNAPSHOT</version>
   </parent>
   <artifactId>quarkus-topaz-deployment</artifactId>
-  <name>Topaz - Deployment</name>
+  <name>Quarkus Topaz - Deployment</name>
   <description>Deployment module of the Topaz extension</description>
 
   <dependencies>

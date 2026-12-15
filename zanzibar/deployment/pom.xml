@@ -7,7 +7,7 @@
     <version>999-SNAPSHOT</version>
   </parent>
   <artifactId>quarkus-topaz-zanzibar-deployment</artifactId>
-  <name>Topaz Zanzibar - Deployment</name>
+  <name>Quarkus Topaz Zanzibar - Deployment</name>
   <description>Deployment module of the Topaz Zanzibar extension</description>
 
   <dependencies>

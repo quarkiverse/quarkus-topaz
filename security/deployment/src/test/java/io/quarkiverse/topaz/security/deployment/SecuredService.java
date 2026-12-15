@@ -110,4 +110,9 @@ public class SecuredService {
     public CompletionStage<String> deleteOwnedThrowing(@TopazObjectId String id) {
         throw new IllegalStateException("boom");
     }
+
+    @TopazCheck(objectType = "todo", relation = "owner")
+    public CompletionStage<String> deleteOwnedNull(@TopazObjectId String id) {
+        return null;
+    }
 }

@@ -24,7 +24,8 @@ buf_export() {
   if [ "${CONTAINER_RUNTIME}" = "podman" ]; then
     userns=(--userns=keep-id)
   fi
-  "${CONTAINER_RUNTIME}" run --rm "${userns[@]}" --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/.cache \
+  # ${a[@]+"${a[@]}"}: bash 4.3 and older (macOS) treat an empty array as unset under set -u
+  "${CONTAINER_RUNTIME}" run --rm ${userns[@]+"${userns[@]}"} --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/.cache \
     -v "${PWD}:/workspace:Z" -w /workspace docker.io/bufbuild/buf export "$1" -o "${PROTO_DIR_IN_CONTAINER}"
 }
 
@@ -46,7 +47,11 @@ rm -rf "${PROTO_DIR}"/aserto/directory/*/v2
 
 # Topaz protos ship without java_multiple_files; we want top-level Java classes (idempotent).
 find "${PROTO_DIR}" -name '*.proto' -print0 | while IFS= read -r -d '' f; do
-  grep -q '^option java_multiple_files' "$f" || sed -i '0,/^package .*;/s//&\noption java_multiple_files = true;/' "$f"
+  # awk instead of GNU-only sed -i '0,/re/': adds the option after the first package line
+  grep -q '^option java_multiple_files' "$f" || {
+    awk '!done && /^package .*;/ { print; print "option java_multiple_files = true;"; done = 1; next } { print }' \
+      "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+  }
 done
 
 if [ -z "$(find "${PROTO_DIR}/aserto" -type f -name '*.proto' 2>/dev/null | head -n 1)" ]; then

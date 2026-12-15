@@ -8,7 +8,7 @@
     <version>999-SNAPSHOT</version>
   </parent>
   <artifactId>quarkus-topaz-security-no-rest-tests</artifactId>
-  <name>Topaz Security - No REST Tests</name>
+  <name>Quarkus Topaz Security - No REST Tests</name>
 
   <properties>
     <!-- test-only application, never published -->

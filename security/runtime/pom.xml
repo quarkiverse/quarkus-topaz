@@ -7,7 +7,7 @@
     <version>999-SNAPSHOT</version>
   </parent>
   <artifactId>quarkus-topaz-security</artifactId>
-  <name>Topaz Security - Runtime</name>
+  <name>Quarkus Topaz Security - Runtime</name>
   <description>Policy enforcement for Quarkus HTTP endpoints backed by the Topaz authorizer</description>
 
   <dependencies>
