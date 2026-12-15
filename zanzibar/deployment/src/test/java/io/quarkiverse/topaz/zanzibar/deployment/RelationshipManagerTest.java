@@ -18,13 +18,13 @@ import io.quarkiverse.topaz.zanzibar.ZanzibarTopazRelationshipManager;
 import io.quarkiverse.zanzibar.Relationship;
 import io.quarkiverse.zanzibar.RelationshipManager;
 import io.quarkus.arc.ClientProxy;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import io.smallrye.mutiny.Uni;
 
 public class RelationshipManagerTest {
 
     @RegisterExtension
-    static final QuarkusUnitTest TEST = new QuarkusUnitTest()
+    static final QuarkusExtensionTest TEST = new QuarkusExtensionTest()
             .withApplicationRoot(jar -> jar.addAsResource("topaz", "topaz"))
             .overrideConfigKey("quarkus.topaz.devservices.policy.directory", "classpath:topaz/policies")
             .overrideConfigKey("quarkus.topaz.devservices.manifest-location", "classpath:topaz/manifest.yaml")
@@ -138,7 +138,7 @@ public class RelationshipManagerTest {
 
     @Test
     void directoryCheckOnUnknownTypeIsFalse() {
-        // Topaz 0.33.22 answers OK with check=false (no gRPC error) for an unknown object type
+        // Topaz 0.33.31 answers OK with check=false (no gRPC error) for an unknown object type
         assertThat(await(directory.check("spaceship", "s-1", "owner", "user", "rick@the-citadel.com"))).isFalse();
     }
 
