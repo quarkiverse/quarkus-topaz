@@ -483,7 +483,8 @@ must take effect quickly, keep expiries short, in seconds rather than minutes, o
 
 |`quarkus.topaz.enforcement.policy-root` |The Rego package prefix of derived policy paths. Startup requires it when
 the `topaz` policy is bound or a `@TopazAuthorize` without `path` exists. It is not required when the application
-provides its own `PolicyPathMapper` bean.
+provides its own `PolicyPathMapper` bean. With the `@PermissionsAllowed` bridge on, startup requires it or
+`permissions.prefixes`.
 |`quarkus.topaz.enforcement.decision` |The decision that must be `true`. Default `allowed`.
 |`quarkus.topaz.enforcement.additional-decisions` |Further decisions requested in the same call. The route policy
 exposes them as the `topaz.decisions` attribute.
@@ -493,6 +494,8 @@ exposes them as the `topaz.decisions` attribute.
 |`quarkus.topaz.enforcement.read-body` |Build time. Installs the body handler for custom mappers. Default `false`.
 |`quarkus.topaz.enforcement.permissions.enabled` |Build time. Enables the `@PermissionsAllowed` bridge. Default
 `false`.
+|`quarkus.topaz.enforcement.permissions.prefixes` |Policy name prefixes the bridge owns, besides `policy-root`. The
+bridge abstains for any other plain permission name. No entry may be blank, or start or end with `.`.
 |===
 
 The full reference is in xref:config-reference.adoc[Configuration reference].

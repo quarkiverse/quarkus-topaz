@@ -103,8 +103,9 @@ public final class TopazChannels {
             return Optional.empty();
         }
         return Optional.of("Topaz service " + s.host() + ":" + s.port() + " uses a plaintext channel because neither"
-                + " quarkus.topaz.plain-text nor a TLS configuration is set. Set quarkus.topaz.plain-text=true to"
-                + " confirm plaintext, or configure TLS.");
+                + " plain-text nor a TLS configuration is set. To confirm plaintext, set quarkus.topaz.plain-text=true,"
+                + " or quarkus.topaz.authorizer.plain-text / quarkus.topaz.directory.plain-text for one service, or call"
+                + " plainText(true) on TopazClient.builder(). Otherwise configure TLS.");
     }
 
     /**

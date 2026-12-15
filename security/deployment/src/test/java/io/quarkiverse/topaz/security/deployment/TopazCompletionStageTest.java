@@ -85,6 +85,15 @@ public class TopazCompletionStageTest {
                 .delete("/service/owned-error/todo-1").then().statusCode(500);
     }
 
+    // a body that returns null instead of a CompletionStage must fail the request, not hang it or answer 204
+    @Test
+    void nullStageFails() {
+        given().config(RestAssured.config().httpClient(HttpClientConfig.httpClientConfig()
+                .setParam("http.socket.timeout", 10_000)))
+                .auth().preemptive().basic("rick@the-citadel.com", "rick")
+                .delete("/service/owned-null/todo-1").then().statusCode(500);
+    }
+
     @Test
     void blockingEndpointUnchanged() {
         given().auth().preemptive().basic("rick@the-citadel.com", "rick")

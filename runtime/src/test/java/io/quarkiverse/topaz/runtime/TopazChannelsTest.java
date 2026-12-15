@@ -41,7 +41,10 @@ class TopazChannelsTest {
         assertThat(TopazChannels.implicitPlaintextWarning(settings("topaz.example.com", Optional.empty()),
                 Optional.empty()))
                 .hasValueSatisfying(text -> assertThat(text).contains("topaz.example.com:8282")
-                        .contains("quarkus.topaz.plain-text=true").contains("TLS"));
+                        .contains("quarkus.topaz.plain-text=true").contains("TLS")
+                        // the per-service keys and the builder can confirm plaintext too
+                        .contains("quarkus.topaz.authorizer.plain-text").contains("quarkus.topaz.directory.plain-text")
+                        .contains("plainText(true)"));
     }
 
     @Test
