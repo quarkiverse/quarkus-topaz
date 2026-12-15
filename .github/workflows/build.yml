@@ -57,7 +57,17 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
-          cache: 'maven'
+
+      # The Maven repository is cached by the pom hash. When the poms change, the newest earlier cache is restored and
+      # Maven fetches only what changed: a cold cache makes every job download everything from Central at once, which
+      # gets the runners rate-limited (429).
+      - name: Restore the Maven repository
+        id: maven-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-pinned-${{ hashFiles('**/pom.xml') }}
+          restore-keys: maven-pinned-
 
       - name: Build with Maven
         run: mvn -B -ntp clean install -Dno-format
@@ -65,6 +75,21 @@ jobs:
       - name: Build with Maven (Native)
         if: matrix.java == 21
         run: mvn -B -ntp install -Dnative -Dquarkus.native.container-build -Dnative.surefire.skip
+
+      # Only a complete, green build on main saves the cache; pull requests read it. Our own snapshots stay out.
+      - name: Drop our own snapshots from the Maven repository
+        if: >-
+          success() && matrix.java == 21 && github.event_name == 'push' && github.ref == 'refs/heads/main'
+          && steps.maven-cache.outputs.cache-hit != 'true'
+        run: rm -rf ~/.m2/repository/io/quarkiverse/topaz
+      - name: Save the Maven repository
+        if: >-
+          success() && matrix.java == 21 && github.event_name == 'push' && github.ref == 'refs/heads/main'
+          && steps.maven-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-pinned-${{ hashFiles('**/pom.xml') }}
 
   topaz-previous:
     name: Previous Topaz
@@ -76,7 +101,13 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-          cache: 'maven'
+
+      - name: Restore the Maven repository
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-pinned-${{ hashFiles('**/pom.xml') }}
+          restore-keys: maven-pinned-
 
       # The deployment tests again against the previous Topaz release, to catch protocol or behaviour drift.
       - name: Test against Topaz 0.33.28
@@ -92,6 +123,13 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+
+      - name: Restore the Maven repository
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-pinned-${{ hashFiles('**/pom.xml') }}
+          restore-keys: maven-pinned-
 
       # Quarkus main (the 4.0 line, with Vert.x 5 and Jackson 3) from the snapshot the Quarkus ecosystem CI publishes.
       # The extension must keep working on it, so every PR builds and tests against it.
@@ -151,7 +189,16 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-          cache: 'maven'
+
+      - name: Restore the Maven repository
+        id: maven-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-quarkus-${{ matrix.quarkus }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            maven-quarkus-${{ matrix.quarkus }}-
+            maven-pinned-
 
       # quarkus-zanzibar 2.17 needs Quarkus 4; on Quarkus 3 the zanzibar module uses 2.16, as the docs tell users to.
       - name: Build with Maven against Quarkus ${{ matrix.quarkus }}
@@ -159,3 +206,17 @@ jobs:
           zanzibar=""
           case "${{ matrix.quarkus }}" in 3.*) zanzibar="-Dquarkus-zanzibar.version=2.16.0" ;; esac
           mvn -B -ntp clean install -Dno-format -Dquarkus.version=${{ matrix.quarkus }} $zanzibar
+
+      - name: Drop our own snapshots from the Maven repository
+        if: >-
+          success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+          && steps.maven-cache.outputs.cache-hit != 'true'
+        run: rm -rf ~/.m2/repository/io/quarkiverse/topaz
+      - name: Save the Maven repository
+        if: >-
+          success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+          && steps.maven-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-quarkus-${{ matrix.quarkus }}-${{ hashFiles('**/pom.xml') }}
