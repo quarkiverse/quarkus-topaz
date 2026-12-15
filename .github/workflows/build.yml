@@ -153,5 +153,9 @@ jobs:
           java-version: 21
           cache: 'maven'
 
+      # quarkus-zanzibar 2.17 needs Quarkus 4; on Quarkus 3 the zanzibar module uses 2.16, as the docs tell users to.
       - name: Build with Maven against Quarkus ${{ matrix.quarkus }}
-        run: mvn -B -ntp clean install -Dno-format -Dquarkus.version=${{ matrix.quarkus }}
+        run: |
+          zanzibar=""
+          case "${{ matrix.quarkus }}" in 3.*) zanzibar="-Dquarkus-zanzibar.version=2.16.0" ;; esac
+          mvn -B -ntp clean install -Dno-format -Dquarkus.version=${{ matrix.quarkus }} $zanzibar

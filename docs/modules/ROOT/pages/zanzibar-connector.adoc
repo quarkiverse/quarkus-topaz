@@ -28,6 +28,30 @@ Service.
 </dependency>
 ----
 
+[[quarkus-3]]
+=== On Quarkus 3.40
+
+The artifact brings quarkus-zanzibar 2.17, which needs Quarkus 4. On Quarkus 3.40, pin quarkus-zanzibar 2.16, the
+last release for Quarkus 3:
+
+[source,xml]
+----
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>io.quarkiverse.zanzibar</groupId>
+            <artifactId>quarkus-zanzibar</artifactId>
+            <version>2.16.0</version>
+        </dependency>
+        <dependency>
+            <groupId>io.quarkiverse.zanzibar</groupId>
+            <artifactId>quarkus-zanzibar-deployment</artifactId>
+            <version>2.16.0</version>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+----
+
 The quarkus-zanzibar filter needs a REST extension, such as `quarkus-rest` or RESTEasy.
 `quarkus.zanzibar.filter.enabled` defaults to `true`. While it is `true`, the build fails without a REST extension.
 

@@ -43,10 +43,12 @@ Add the runtime artifact. Quarkus resolves the deployment artifact.
 
 === Compatibility
 
-The extension supports Quarkus 3.40 and Quarkus 4. One build serves both: at startup it picks the Vert.x gRPC
-client API (Vert.x 4 or 5) and the Jackson `ObjectMapper` (Jackson 2 or 3) that the running Quarkus ships. CI tests
-every change on Java 21 and Java 25, against the latest Quarkus 3.40 and 4 releases, and against the Quarkus main
-branch. Older Quarkus lines, such as the 3.33 and 3.27 LTS releases, are not supported.
+The extension is built against Quarkus 4 and also supports Quarkus 3.40. One build serves both: at startup it picks
+the Vert.x gRPC client API (Vert.x 4 or 5) and the Jackson `ObjectMapper` (Jackson 2 or 3) that the running Quarkus
+ships. On Quarkus 3.40, the Zanzibar connector needs an older quarkus-zanzibar; see
+xref:zanzibar-connector.adoc#quarkus-3[the connector page]. CI tests every change on Java 21 and Java 25, against the
+latest Quarkus 3.40 and 4 releases, and against the Quarkus main branch. Older Quarkus lines, such as the 3.33 and
+3.27 LTS releases, are not supported.
 
 == Quick start
 
