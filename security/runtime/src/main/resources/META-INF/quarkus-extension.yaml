@@ -16,3 +16,5 @@ metadata:
   config:
     - "quarkus.topaz.enforcement."
   guide: "https://docs.quarkiverse.io/quarkus-topaz/dev/security.html"
+  # Built against Quarkus 4 and also tested on Quarkus 3.40: the runtime picks the Vert.x and Jackson APIs at startup.
+  requires-quarkus-core: "[3.40,)"
